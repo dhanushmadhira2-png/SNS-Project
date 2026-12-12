@@ -1,0 +1,20 @@
+# Environment secrets
+.env
+.env.*
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Uploaded files
+uploads/
+
+# Local database
+*.db
+*.sqlite3
+
+# Generated files
+*.egg-info/

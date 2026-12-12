@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - SNS</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .profile-header h1 {
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .profile-header p {
+            color: #64748b;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 15px;
+            border-radius: 20px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .profile-info {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .info-row span:first-child {
+            color: #64748b;
+        }
+
+        .info-row span:last-child {
+            color: #1e293b;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .dashboard-btn {
+            display: block;
+            text-align: center;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .dashboard-btn:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-icon">👤</div>
+
+            <h1>{{ user['USERNAME'] }}</h1>
+
+            <p>{{ user['EMAIL'] }}</p>
+
+            <span class="status">
+                {% if user['IS_ACTIVE'] == 1 %}
+                    Active Account
+                {% else %}
+                    Inactive Account
+                {% endif %}
+            </span>
+        </div>
+
+        <div class="profile-info">
+
+            <div class="info-row">
+                <span>User ID</span>
+                <span>{{ user['USERID'] }}</span>
+            </div>
+
+            <div class="info-row">
+                <span>Registered On</span>
+                <span>{{ user['CREATED_AT'] }}</span>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>
